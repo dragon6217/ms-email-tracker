@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="max-w-4xl mx-auto p-6">
+    <div class="mb-6">
+        <a href="/projects/{{ issue.project_id }}" class="text-blue-600 hover:underline">← 이슈 목록</a>
+        <h1 class="text-2xl font-bold mt-2">{{ issue.title }}</h1>
+    </div>
+    <div class="space-y-6">
+        {% for e in emails %}
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <div class="px-4 py-2 bg-gray-100 border-b text-sm text-gray-600">
+                {{ e.received_at }} · {{ e.subject }}
+            </div>
+            <div class="p-4 prose max-w-none">
+                {{ e.body | safe }}
+            </div>
+        </div>
+        {% else %}
+        <p class="text-gray-500">이메일이 없습니다.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

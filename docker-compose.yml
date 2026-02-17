@@ -1,0 +1,50 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: issue-tracker-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - fastapi
+      - pocketbase
+    restart: unless-stopped
+
+  pocketbase:
+    image: ghcr.io/muchobien/pocketbase:latest
+    container_name: issue-tracker-pocketbase
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./pb_data:/pb_data
+    environment:
+      - PB_ADMIN_EMAIL=${PB_ADMIN_EMAIL:-}
+      - PB_ADMIN_PASSWORD=${PB_ADMIN_PASSWORD:-}
+    restart: unless-stopped
+
+  fastapi:
+    build: .
+    container_name: issue-tracker-fastapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - PB_URL=http://pocketbase:8090
+    command: uvicorn src.fastapi.main:app --host 0.0.0.0 --port 8000
+    depends_on:
+      - pocketbase
+    restart: unless-stopped
+
+  crawler:
+    build: .
+    container_name: issue-tracker-crawler
+    env_file:
+      - .env
+    environment:
+      - PB_URL=http://pocketbase:8090
+    command: python -u src/crawler/main.py
+    depends_on:
+      - pocketbase
+    restart: unless-stopped

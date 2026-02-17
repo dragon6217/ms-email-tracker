@@ -1,0 +1,17 @@
+<div class="space-y-4">
+    <div hx-get="/email/closed" 
+         hx-target="closest .space-y-4" 
+         hx-swap="outerHTML" 
+         class="w-full p-4 bg-gray-800 text-white rounded-t-xl cursor-pointer flex justify-between">
+        <span class="font-bold">📖 상세 내용 (클릭해서 닫기)</span>
+        <span>X</span>
+    </div>
+
+    <div class="bg-white border p-8 rounded-b-xl shadow-lg">
+        <h2 class="text-xl font-bold mb-4">{{ subject }}</h2>
+        <div class="prose">{{ body | safe }}</div>
+        <!-- <div class="grid grid-cols-2 gap-2 mt-4">
+            {% for url in images %}<img src="{{ url }}" class="rounded">{% endfor %}
+        </div> -->
+    </div>
+</div>

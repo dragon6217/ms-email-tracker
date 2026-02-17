@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 로컬/보안
+.env
+
+# 저장소에서 제외 (대용량·로컬 데이터)
+archive/
+pb_data/

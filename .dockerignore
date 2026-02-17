@@ -1,0 +1,16 @@
+# .dockerignore
+
+# 1. 덩치 큰 창고 (절대 포함 금지)
+archive/
+pb_data/
+
+# 2. 파이썬 찌꺼기
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+
+# 3. 기타 유산들 (혹시 남아있을지 모르는)
+.git/
+.env

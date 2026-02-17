@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="max-w-4xl mx-auto p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">{{ title | default('프로젝트') }}</h1>
+        <a href="/auth/logout" class="text-sm text-gray-600 hover:underline">로그아웃</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+        {% for p in projects %}
+        <a href="/projects/{{ p.id }}" class="block p-6 bg-white rounded-xl border-2 border-gray-200 hover:border-blue-500 hover:shadow-md transition">
+            <span class="text-lg font-medium">📁 {{ p.name }}</span>
+        </a>
+        {% else %}
+        <p class="text-gray-500 col-span-2">프로젝트가 없습니다.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
